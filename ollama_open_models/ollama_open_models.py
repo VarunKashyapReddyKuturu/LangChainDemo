@@ -3,22 +3,6 @@ from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_ollama import ChatOllama
 
-"""
-This import is required to load environment variables that are store in the
-projects .env file into the code at run time
-from dotenv import load_dotenv
-
-def ollama_open_models():
-    print("Loading models")
-    
-write this method to call configure
-prompt summary
-prompt template
-setup LangChain to chain the prompt plus llm
-invoke the llm 
-
-"""
-
 def ollama_open_models():
     print("Loading models")
     load_dotenv()
@@ -51,9 +35,8 @@ def ollama_open_models():
     1. A short summary
     2. two interesting facts about them
     """
-    summary_prompt_template = PromptTemplate(input_variables=["person_information"],
+    summary_prompt_template = PromptTemplate(input_variables=["information"],
                                              template=summary_template)
-
     llm = ChatOllama(model="qwen3.8:27b")
     chain = summary_prompt_template | llm
 
